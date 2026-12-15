@@ -51,8 +51,15 @@
 
 /* ---------- hero ---------- */
 .hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: 470px; background: var(--color-paper); overflow: hidden; }
-.hero__photo { position: absolute; inset: 0 0 0 34%; z-index: -2; margin: 0; }
+.hero__photo { position: absolute; inset: 0 0 0 30%; z-index: -2; margin: 0; -webkit-mask-image: linear-gradient(90deg, transparent 0%, var(--color-ink) 28%); mask-image: linear-gradient(90deg, transparent 0%, var(--color-ink) 28%); }
 .hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 72% 50%; }
+.hero__video { width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; background: var(--color-paper-2); }
+.hero__pause { position: absolute; right: var(--space-md); bottom: var(--space-md); z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: color-mix(in oklab, var(--color-navy) 55%, transparent); color: var(--color-on-navy); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
+.hero__pause:hover { background: var(--color-navy); }
+.hero__pause:focus-visible { outline: 2px solid var(--color-focus-on-navy); outline-offset: 2px; }
+.hero__pause .icon { width: 14px; height: 14px; }
+.hero__pause .i-play, .hero__pause[aria-pressed="true"] .i-pause { display: none; }
+.hero__pause[aria-pressed="true"] .i-play { display: block; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--color-paper) 0%, var(--color-paper) 32%, color-mix(in oklab, var(--color-paper) 75%, transparent) 42%, color-mix(in oklab, var(--color-paper) 0%, transparent) 54%); }
 .hero > .container { padding-block: var(--space-2xl); }
 .hero__text { max-width: 34rem; display: grid; gap: var(--space-md); }
@@ -299,7 +306,7 @@
   .bar.is-open .nav { display: grid; position: absolute; top: 100%; left: 0; right: 0; gap: 0; margin: 0; padding: var(--space-xs) var(--gutter) var(--space-lg); background: var(--color-paper); box-shadow: 0 8px 20px color-mix(in oklab, var(--color-shade) 10%, transparent); }
   .bar.is-open .nav a { min-height: 52px; font-size: var(--text-md); border-bottom: 1px solid var(--color-rule); }
   .bar.is-open .nav a::after { display: none; }
-  .hero__photo { inset: 0; }
+  .hero__photo { inset: 0; -webkit-mask-image: none; mask-image: none; }
   .hero::before { background: linear-gradient(90deg, var(--color-paper) 0%, color-mix(in oklab, var(--color-paper) 88%, transparent) 55%, color-mix(in oklab, var(--color-paper) 30%, transparent)); }
   .svc-lead, .svc-more { grid-template-columns: minmax(0, 1fr); }
   .how__in { grid-template-columns: minmax(0, 1fr); }
