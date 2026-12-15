@@ -76,19 +76,8 @@ document.querySelectorAll('.qa button[aria-controls]').forEach((b) => {
   });
 });
 
-// Hero video: pause control; reduced motion shows the poster only
+// Hero video: reduced motion shows the poster only
 (() => {
   const v = document.querySelector('.hero__video');
-  const b = document.querySelector('.hero__pause');
-  if (!v || !b) return;
-  const set = (paused) => {
-    b.setAttribute('aria-pressed', String(paused));
-    b.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
-  };
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    v.removeAttribute('autoplay'); v.pause(); set(true);
-  }
-  b.addEventListener('click', () => {
-    if (v.paused) { v.play(); set(false); } else { v.pause(); set(true); }
-  });
+  if (v && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
 })();
