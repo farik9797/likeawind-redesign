@@ -76,8 +76,32 @@ document.querySelectorAll('.qa button[aria-controls]').forEach((b) => {
   });
 });
 
-// Hero video: reduced motion shows the poster only
+// Hero slider: three clips crossfade in turn; reduced motion keeps the first poster
 (() => {
-  const v = document.querySelector('.hero__video');
-  if (v && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+  const vids = Array.from(document.querySelectorAll('[data-slider] .hero__video'));
+  if (!vids.length) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    vids[0].removeAttribute('autoplay'); vids[0].pause(); return;
+  }
+  let i = 0;
+  const next = () => {
+    const cur = vids[i];
+    i = (i + 1) % vids.length;
+    const nv = vids[i];
+    nv.currentTime = 0;
+    const p = nv.play();
+    if (p && p.catch) p.catch(() => {});
+    nv.classList.add('is-active');
+    cur.classList.remove('is-active');
+    setTimeout(() => cur.pause(), 1300);
+    const after = vids[(i + 1) % vids.length];
+    if (after.preload === 'none') { after.preload = 'auto'; after.load(); }
+  };
+  vids.forEach((v) => v.addEventListener('timeupdate', () => {
+    if (v.classList.contains('is-active') && v.duration && v.currentTime > v.duration - 1.2 && !v.dataset.handing) {
+      v.dataset.handing = '1'; next(); setTimeout(() => { delete v.dataset.handing; }, 2000);
+    }
+  }));
+  const warm = () => { vids[1].preload = 'auto'; vids[1].load(); };
+  if (document.readyState === 'complete') warm(); else window.addEventListener('load', warm);
 })();
