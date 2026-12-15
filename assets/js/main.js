@@ -128,7 +128,7 @@ document.querySelectorAll('.qa button[aria-controls]').forEach((b) => {
   gsap.registerPlugin(ScrollTrigger);
   const mm = gsap.matchMedia();
   mm.add('(prefers-reduced-motion: no-preference)', () => {
-    const groups = ['.svc-lead > .svc', '.svc-more > li', '.how li', '.trust__in > *', '.why__text > *', '.faqrow__in > *', '.foot .container > *'];
+    const groups = ['.svc-lead > .svc', '.svc-more > li', '.trust__in > *', '.why__text > *', '.faqrow__in > *', '.foot .container > *'];
     groups.forEach((sel) => {
       if (!document.querySelector(sel)) return;
       gsap.set(sel, { y: 28, autoAlpha: 0 });
@@ -137,6 +137,18 @@ document.querySelectorAll('.qa button[aria-controls]').forEach((b) => {
         onEnter: (els) => gsap.to(els, { y: 0, autoAlpha: 1, duration: 0.7, ease: 'power3.out', stagger: 0.08, overwrite: true })
       });
     });
+    // How we work: each step in turn, arrow, then number, then label
+    const steps = gsap.utils.toArray('.how li');
+    if (steps.length) {
+      const tl = gsap.timeline({ scrollTrigger: { trigger: '.how', start: 'top 75%', once: true }, defaults: { ease: 'power3.out' } });
+      steps.forEach((li, i) => {
+        const arr = li.querySelector('.step__arr'), n = li.querySelector('.step__n'), t = li.querySelector('.step__t');
+        const at = i === 0 ? 0 : '>-0.15';
+        if (arr) tl.fromTo(arr, { x: -12, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.35 }, at);
+        tl.fromTo(n, { scale: 0, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.45, ease: 'back.out(2)' }, arr ? '>-0.1' : at)
+          .fromTo(t, { y: 10, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.4 }, '>-0.25');
+      });
+    }
     gsap.utils.toArray('.section h2, .how h2, .why h2').forEach((h) => gsap.from(h, { y: 20, autoAlpha: 0, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 90%', once: true } }));
   });
 })();
