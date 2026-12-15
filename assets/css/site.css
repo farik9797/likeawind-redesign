@@ -759,3 +759,4 @@
   .docs__toc a { margin: 0; padding: var(--space-xs) var(--space-md); min-height: 40px; display: inline-flex; align-items: center; border: 1px solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink-2); white-space: nowrap; }
   .docs__toc a:hover { border-color: var(--color-accent); }
 }
+
