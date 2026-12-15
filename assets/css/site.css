@@ -170,7 +170,7 @@
 .consult > p { font-size: var(--text-sm); color: var(--color-on-navy); max-width: 30ch; }
 .mini { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); margin-top: var(--space-sm); }
 .mini input:not([type="checkbox"]), .mini select { width: 100%; min-height: 44px; padding: 0 var(--space-sm); border: 1px solid var(--color-rule); border-radius: var(--radius-input); background: var(--color-paper); color: var(--color-ink); font-size: var(--text-sm); outline: 2px solid transparent; outline-offset: 1px; }
-.mini select { appearance: none; -webkit-appearance: none; padding-right: 1.6rem; background: var(--color-paper) url("../icons-solid/chevron-down-accent.svg") no-repeat right 0.6rem center / 0.65rem auto; text-overflow: ellipsis; cursor: pointer; }
+.mini select, .field select { appearance: none; -webkit-appearance: none; padding-right: 2.25rem; background: var(--color-paper) url("../icons-solid/chevron-down-accent.svg") no-repeat right 0.6rem center / 0.65rem auto; text-overflow: ellipsis; cursor: pointer; }
 .mini input:focus-visible, .mini select:focus-visible { outline-color: var(--color-focus-on-navy); }
 .mini [aria-invalid="true"] { border-color: var(--color-error); }
 .mini .check { grid-column: 1 / 3; align-self: center; color: var(--color-on-navy); font-weight: 400; font-size: var(--text-xs); }
@@ -357,3 +357,29 @@
 .brand svg { display: block; width: 226px; height: auto; max-width: 100%; }
 .intro .bar, .intro .utility .container > *, .intro .bar .brand__word, .intro .bar .nav a, .intro .bar > .container > .btn, .intro .menu-btn, .intro .hero__photo, .intro .hero__text > *, .intro .areas li { visibility: hidden; }
 .intro .bar .brand__wind { stroke-dasharray: 1; stroke-dashoffset: 1; }
+
+/* Consultation popup (native dialog) */
+.modal { width: min(560px, calc(100% - 2 * var(--space-md))); max-height: calc(100dvh - 2 * var(--space-md)); padding: 0; border: 0; border-radius: var(--radius-card); background: var(--color-paper); color: var(--color-ink); box-shadow: 0 24px 64px color-mix(in oklab, var(--color-shade) 30%, transparent); overflow: auto; }
+.modal::backdrop { background: color-mix(in oklab, var(--color-navy) 60%, transparent); }
+.modal__panel { position: relative; padding: var(--space-xl) var(--space-lg) var(--space-lg); }
+.modal h2 { font-size: var(--text-xl); font-weight: 800; color: var(--color-ink-2); padding-right: var(--space-xl); }
+.modal__lede { margin: var(--space-2xs) 0 var(--space-md); font-size: var(--text-sm); color: var(--color-ink); }
+.modal__x { position: absolute; top: var(--space-sm); right: var(--space-sm); display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--color-paper-2); color: var(--color-ink-2); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
+.modal__x:hover { background: var(--color-paper-3); }
+.modal__x:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.modal__x .icon { width: 18px; height: 18px; }
+.modal[open] { animation: modal-in 0.3s var(--ease-out); }
+.modal[open]::backdrop { animation: modal-fade 0.3s var(--ease-out); }
+@keyframes modal-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+@keyframes modal-fade { from { opacity: 0; } }
+@media (max-width: 40rem) { .modal .form { grid-template-columns: minmax(0, 1fr); } }
+
+/* Telegram quick contact */
+.tg-fab { position: fixed; right: var(--space-md); bottom: var(--space-md); z-index: 40; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--color-accent); color: var(--color-accent-ink); box-shadow: 0 8px 24px color-mix(in oklab, var(--color-shade) 28%, transparent); text-decoration: none; transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out); }
+.tg-fab:hover { background: var(--color-accent-2); transform: translateY(-2px); }
+.tg-fab:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.tg-fab .icon { width: 24px; height: 24px; margin-left: -2px; }
+.tg-fab__tip { position: absolute; right: calc(100% + var(--space-sm)); padding: var(--space-xs) var(--space-sm); border-radius: var(--radius-pill); background: var(--color-navy); color: var(--color-on-navy); font-size: var(--text-xs); font-weight: 700; white-space: nowrap; opacity: 0; transform: translateX(6px); pointer-events: none; transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out); }
+.tg-fab:hover .tg-fab__tip, .tg-fab:focus-visible .tg-fab__tip { opacity: 1; transform: none; }
+.cookie:not([hidden]) ~ .tg-fab { bottom: calc(var(--space-md) + 88px); }
+@media (prefers-reduced-motion: reduce) { .modal[open], .modal[open]::backdrop { animation: none; } .tg-fab, .tg-fab__tip { transition: none; } }

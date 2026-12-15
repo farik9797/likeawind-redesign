@@ -170,3 +170,17 @@ document.querySelectorAll('.qa button[aria-controls]').forEach((b) => {
     .fromTo(q('.hero__text > *'), { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.12 }, '>-0.2')
     .fromTo(q('.areas li'), { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, stagger: 0.1 }, '>-0.3');
 })();
+
+// Consultation popup: buttons open the form in a dialog; without dialog support they go to the contact page
+(() => {
+  const dlg = document.getElementById('consult');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  let opener = null;
+  document.querySelectorAll('[data-consult]').forEach((a) => a.addEventListener('click', (ev) => {
+    ev.preventDefault(); opener = a; dlg.showModal();
+    const first = dlg.querySelector('input:not([tabindex="-1"])'); if (first) first.focus();
+  }));
+  dlg.querySelector('[data-close]').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (ev) => { if (ev.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => { if (opener) opener.focus(); });
+})();
