@@ -696,10 +696,10 @@
 .svc-process .svsteps h3 { font-size: var(--text-md); }
 .svc-process .svsteps p { color: var(--color-muted); max-width: 34ch; }
 .svc-trust { margin-top: var(--space-2xl); background: var(--color-paper-2); border-block: 1px solid var(--color-rule); }
-.svc-trust__in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4.6fr) minmax(0, 3.4fr); gap: var(--space-xl); align-items: center; padding-right: calc(max(0px, (100% - var(--container)) / 2) + var(--gutter)); }
-.svc-trust__photo { margin: 0; align-self: stretch; min-height: 280px; border-radius: 0 var(--radius-card) var(--radius-card) 0; overflow: hidden; }
+.svc-trust__in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 4.6fr) minmax(0, 3.4fr); gap: var(--space-xl); align-items: center; padding-block: var(--space-xl); }
+.svc-trust__photo { margin: 0; align-self: stretch; min-height: 240px; border-radius: var(--radius-card); overflow: hidden; }
 .svc-trust__photo img { width: 100%; height: 100%; object-fit: cover; }
-.svc-trust__text { display: grid; gap: var(--space-sm); padding-block: var(--space-xl); }
+.svc-trust__text { display: grid; gap: var(--space-sm); }
 .svc-trust__text h2 { font-size: clamp(1.6rem, 1vw + 1.1rem, 2.125rem); font-weight: 800; color: var(--color-ink-2); }
 .svc-trust__text > p { color: var(--color-ink); }
 .svc-facts { list-style: none; margin: var(--space-xs) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); }
@@ -730,7 +730,7 @@
 @media (max-width: 64rem) {
   .svc-grid, .svc-bottom { grid-template-columns: minmax(0, 1fr); }
   .svc-side { position: static; }
-  .svc-trust__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-width: none; padding-inline: var(--gutter); padding-block: var(--space-xl); }
+  .svc-trust__in { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .svc-trust__photo { border-radius: var(--radius-card); }
   .svc-trust__text { padding: 0; }
   .svc-review { grid-column: 1 / -1; }
@@ -749,3 +749,13 @@
   .form--compact { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .svc-card a { transition: none; } }
+
+/* ---------- mobile: table of contents as a chip row ---------- */
+@media (max-width: 40rem) {
+  .docs__toc h2 { margin-bottom: var(--space-xs); }
+  .docs__toc ul { display: flex; gap: var(--space-xs); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--gutter); border-left: 0; margin-inline: calc(-1 * var(--gutter)); padding: 0 var(--gutter) var(--space-2xs); scrollbar-width: none; }
+  .docs__toc ul::-webkit-scrollbar { display: none; }
+  .docs__toc li { flex: none; scroll-snap-align: start; }
+  .docs__toc a { margin: 0; padding: var(--space-xs) var(--space-md); min-height: 40px; display: inline-flex; align-items: center; border: 1px solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-ink-2); white-space: nowrap; }
+  .docs__toc a:hover { border-color: var(--color-accent); }
+}
