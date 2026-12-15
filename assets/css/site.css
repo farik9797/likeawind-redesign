@@ -88,7 +88,7 @@
 .svc figure img, .svc figure video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .svc figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, color-mix(in oklab, var(--color-navy) 92%, transparent) 0%, color-mix(in oklab, var(--color-navy) 70%, transparent) 35%, color-mix(in oklab, var(--color-navy) 0%, transparent) 68%); }
 .svc figcaption { position: absolute; left: var(--space-md); right: var(--space-md); bottom: var(--space-md); z-index: 1; display: grid; gap: var(--space-sm); justify-items: start; }
-.svc__ico { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--color-paper); color: var(--color-accent); }
+.svc__ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--color-paper); color: var(--color-accent); }
 .svc__ico .icon { width: 20px; height: 20px; }
 .svc h3 { font-size: var(--text-xl); font-weight: 800; line-height: 1.15; color: var(--color-on-navy); max-width: 12ch; }
 .svc h3 a { color: inherit; text-decoration: none; }
@@ -395,3 +395,9 @@
 .svc__more .icon, .link .icon, .btn .icon { transition: transform var(--dur-short) var(--ease-out); }
 .svc:hover .svc__more .icon, .link:hover .icon, .btn:hover .icon:last-child { transform: translateX(3px); }
 @media (prefers-reduced-motion: reduce) { .svc__more .icon, .link .icon, .btn .icon { transition: none; } }
+
+/* Client line icons: SVG masks tinted by currentColor, sharp at any size */
+.licon { display: inline-block; flex: none; width: 28px; height: 28px; background-color: currentColor; -webkit-mask-position: center; mask-position: center; -webkit-mask-size: contain; mask-size: contain; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.svc__ico .licon { width: 32px; height: 32px; }
+.areas__ico { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: color-mix(in oklab, var(--color-accent) 12%, var(--color-paper)); color: var(--color-accent); }
+.areas__ico .licon { width: 30px; height: 30px; }
