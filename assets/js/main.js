@@ -105,3 +105,38 @@ document.querySelectorAll('.qa button[aria-controls]').forEach((b) => {
   const warm = () => { vids[1].preload = 'auto'; vids[1].load(); };
   if (document.readyState === 'complete') warm(); else window.addEventListener('load', warm);
 })();
+
+// Section videos: load and play only while on screen; reduced motion keeps posters
+(() => {
+  const vids = document.querySelectorAll('video.lazyvid');
+  if (!vids.length || !('IntersectionObserver' in window)) return;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) return;
+  const io = new IntersectionObserver((entries) => entries.forEach(({ target: v, isIntersecting }) => {
+    if (isIntersecting) {
+      if (!v.src) { v.src = v.dataset.src; }
+      const p = v.play(); if (p && p.catch) p.catch(() => {});
+    } else if (!v.paused) v.pause();
+  }), { rootMargin: '200px 0px' });
+  vids.forEach((v) => io.observe(v));
+})();
+
+// Scroll reveal: sections and cards rise in as they enter; content stays visible without JS or with reduced motion
+(() => {
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  const mm = gsap.matchMedia();
+  mm.add('(prefers-reduced-motion: no-preference)', () => {
+    gsap.from('.hero__text > *', { y: 24, autoAlpha: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08 });
+    const groups = ['.svc-lead > .svc', '.svc-more > li', '.how li', '.trust__in > *', '.why__text > *', '.faqrow__in > *', '.foot .container > *'];
+    groups.forEach((sel) => {
+      if (!document.querySelector(sel)) return;
+      gsap.set(sel, { y: 28, autoAlpha: 0 });
+      ScrollTrigger.batch(sel, {
+        start: 'top 88%', once: true,
+        onEnter: (els) => gsap.to(els, { y: 0, autoAlpha: 1, duration: 0.7, ease: 'power3.out', stagger: 0.08, overwrite: true })
+      });
+    });
+    gsap.utils.toArray('.section h2, .how h2, .why h2').forEach((h) => gsap.from(h, { y: 20, autoAlpha: 0, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 90%', once: true } }));
+  });
+})();

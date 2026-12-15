@@ -85,7 +85,7 @@
 .svc { position: relative; display: grid; grid-template-rows: auto 1fr; border-radius: var(--radius-card); background: var(--color-paper); overflow: hidden; box-shadow: 0 2px 4px color-mix(in oklab, var(--color-shade) 6%, transparent), 0 10px 24px color-mix(in oklab, var(--color-shade) 10%, transparent); transition: transform var(--dur-short) var(--ease-out); }
 .svc:hover { transform: translateY(-3px); }
 .svc figure { position: relative; margin: 0; aspect-ratio: 2 / 1; background: var(--color-paper-3); }
-.svc figure img { width: 100%; height: 100%; object-fit: cover; }
+.svc figure img, .svc figure video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .svc figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, color-mix(in oklab, var(--color-navy) 92%, transparent) 0%, color-mix(in oklab, var(--color-navy) 70%, transparent) 35%, color-mix(in oklab, var(--color-navy) 0%, transparent) 68%); }
 .svc figcaption { position: absolute; left: var(--space-md); right: var(--space-md); bottom: var(--space-md); z-index: 1; display: grid; gap: var(--space-sm); justify-items: start; }
 .svc__ico { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--color-paper); color: var(--color-accent); }
@@ -105,7 +105,9 @@
 .svc-more { list-style: none; margin: var(--space-md) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm) var(--space-md); }
 .svc-more a { display: flex; align-items: center; gap: var(--space-md); min-height: 48px; padding: var(--space-sm) var(--space-md); border-radius: var(--radius-card); background: var(--color-paper); box-shadow: 0 1px 3px color-mix(in oklab, var(--color-shade) 8%, transparent), 0 6px 16px color-mix(in oklab, var(--color-shade) 6%, transparent); color: var(--color-ink-2); font-weight: 700; font-size: var(--text-sm); text-decoration: none; transition: color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
 .svc-more a:hover { color: var(--color-accent); box-shadow: 0 0 0 1px var(--color-accent); }
-.svc-more .icon { color: var(--color-ink-2); width: 1.5em; height: 1.5em; }
+.svc-more__th { flex: none; width: 56px; height: 56px; border-radius: calc(var(--radius-card) * 0.75); object-fit: cover; transition: transform var(--dur-short) var(--ease-out); }
+.svc-more a:hover .svc-more__th { transform: scale(1.06); }
+.svc-more a { padding-left: var(--space-xs); }
 .svc-more .chev { margin-left: auto; width: 1.1em; height: 1.1em; color: var(--color-ink-2); }
 
 /* ---------- how we work ---------- */
@@ -136,7 +138,7 @@
 /* ---------- why montenegro ---------- */
 .why { position: relative; isolation: isolate; min-height: 300px; display: grid; align-items: center; background: var(--color-paper-2); }
 .why__photo { position: absolute; inset: 0 40% 0 0; z-index: -2; margin: 0; }
-.why__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 45% 62%; }
+.why__photo img, .why__photo video { width: 100%; height: 100%; object-fit: cover; object-position: 45% 62%; display: block; }
 .why::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, color-mix(in oklab, var(--color-paper-2) 0%, transparent) 40%, color-mix(in oklab, var(--color-paper-2) 75%, transparent) 50%, var(--color-paper-2) 58%); }
 .why .container { display: grid; justify-items: end; padding-block: var(--space-xl); }
 .why__text { width: min(100%, 32rem); display: grid; gap: var(--space-md); justify-items: start; }
@@ -195,7 +197,7 @@
 /* ---------- footer ---------- */
 .foot { position: relative; isolation: isolate; background: var(--color-navy); color: var(--color-on-navy); padding-block: var(--space-xl) var(--space-lg); font-size: var(--text-sm); overflow: hidden; }
 .foot__photo { position: absolute; inset: 0 0 0 55%; z-index: -2; margin: 0; }
-.foot__photo img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; }
+.foot__photo img, .foot__photo video { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; display: block; }
 .foot::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--color-navy) 58%, color-mix(in oklab, var(--color-navy) 35%, transparent) 78%, color-mix(in oklab, var(--color-navy) 0%, transparent)); }
 .foot__grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 3.6fr) minmax(0, 4fr); gap: var(--space-xl); }
 .foot__grid > * + * { padding-left: var(--space-xl); border-left: 1px solid color-mix(in oklab, var(--color-on-navy) 25%, transparent); }
