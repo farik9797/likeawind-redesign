@@ -403,3 +403,9 @@
 .svc__ico .licon { width: 32px; height: 32px; }
 .areas__ico { display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 50%; background: color-mix(in oklab, var(--color-accent) 12%, var(--color-paper)); color: var(--color-accent); }
 .areas__ico .licon { width: 30px; height: 30px; }
+
+/* Inner pages: client line icons beside each service */
+.side li a { display: flex; align-items: center; gap: var(--space-sm); }
+.side li a .licon { width: 26px; height: 26px; color: var(--color-accent); }
+.pagehead__ico { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--color-paper); color: var(--color-accent); box-shadow: 0 6px 18px color-mix(in oklab, var(--color-navy) 10%, transparent); }
+.pagehead__ico .licon { width: 46px; height: 46px; }
