@@ -409,3 +409,10 @@
 .side li a .licon { width: 26px; height: 26px; color: var(--color-accent); }
 .pagehead__ico { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--color-paper); color: var(--color-accent); box-shadow: 0 6px 18px color-mix(in oklab, var(--color-navy) 10%, transparent); }
 .pagehead__ico .licon { width: 46px; height: 46px; }
+
+/* Learn more is a real link; its hit area covers the whole card */
+.svc__more { text-decoration: none; }
+.svc__more::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.svc__more:hover { text-decoration: underline; }
+.svc__more:focus-visible { outline: none; }
+.svc:has(.svc__more:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 3px; }
