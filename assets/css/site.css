@@ -10,9 +10,9 @@
 /* ---------- chrome ---------- */
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-navy); color: var(--color-on-navy); }
 .skip:focus-visible { top: var(--space-md); }
-.icon { width: 1.1em; height: 1.1em; flex: none; }
-.btn .icon, .link .icon, .svc__more .icon { width: 0.95em; height: 0.95em; }
-.chev, .qa button .icon, .nav .dd { width: 0.8em !important; height: 0.8em !important; }
+.icon { width: 18px; height: 18px; flex: none; shape-rendering: geometricPrecision; }
+.btn .icon, .link .icon, .svc__more .icon { width: 16px; height: 16px; }
+.chev, .qa button .icon, .nav .dd { width: 12px !important; height: 12px !important; }
 
 .utility { background: var(--color-navy); color: var(--color-on-navy); font-size: var(--text-sm); }
 .utility .container { display: flex; align-items: center; gap: var(--space-xl); min-height: 40px; }
@@ -99,7 +99,7 @@
 .svc__body p { font-size: var(--text-sm); color: var(--color-ink); max-width: 28ch; }
 .svc__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); font-size: var(--text-xs); }
 .svc__more { display: inline-flex; align-items: center; gap: var(--space-2xs); color: var(--color-accent-2); font-weight: 700; }
-.svc__more .icon { width: 1em; height: 1em; }
+.svc__more .icon { width: 14px; height: 14px; }
 .svc__price { color: var(--color-ink-2); font-weight: 700; }
 
 .svc-more { list-style: none; margin: var(--space-md) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm) var(--space-md); }
@@ -124,7 +124,7 @@
 .trust__in { display: grid; grid-template-columns: minmax(0, 2.4fr) minmax(0, 3fr) minmax(0, 2.3fr) minmax(0, 2.4fr); gap: var(--space-lg); align-items: center; }
 .trust__photo { margin: 0; aspect-ratio: 16 / 10; border-radius: var(--radius-card); display: grid; place-items: center; border: 1px dashed var(--color-muted); }
 .trust__photo span { display: grid; justify-items: center; gap: var(--space-xs); color: var(--color-muted); font-size: var(--text-sm); text-align: center; }
-.trust__photo .icon { width: 2.2em; height: 2.2em; }
+.trust__photo .icon { width: 36px; height: 36px; }
 .facts { list-style: none; margin: 0; padding: 0; }
 .facts li { display: flex; align-items: center; gap: var(--space-md); padding: var(--space-sm) 0; }
 .facts li + li { border-top: 1px solid var(--color-rule); }
@@ -275,7 +275,7 @@
 .channels { display: grid; gap: var(--space-lg); }
 .channels .title { font-size: var(--text-section); margin-bottom: var(--space-xs); }
 .channel { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-md); padding: var(--space-lg); border: 1px solid var(--color-rule); border-radius: var(--radius-card); }
-.channel .icon { color: var(--color-accent); width: 1.5em; height: 1.5em; }
+.channel .icon { color: var(--color-accent); width: 24px; height: 24px; }
 .channel h3 { font-size: var(--text-md); font-weight: 800; color: var(--color-ink-2); }
 .channel p { color: var(--color-muted); font-size: var(--text-sm); }
 .channel a:not(.btn) { color: var(--color-ink-2); font-weight: 700; }
@@ -386,3 +386,7 @@
 .field select { padding-right: 2.5rem; background-position: right 1rem center; }
 /* First screen: utility (40) + header (80) + hero + areas strip (72) fill the viewport on desktop */
 @media (min-width: 64.0625rem) { .hero { min-height: max(470px, calc(100vh - 192px)); min-height: max(470px, calc(100svh - 192px)); } }
+
+/* Logos are inline vectors set in the site face, so they stay sharp at any zoom */
+.brand svg { display: block; width: 226px; height: auto; max-width: 100%; text-rendering: geometricPrecision; shape-rendering: geometricPrecision; }
+.brand__word { font-family: var(--font-body); }
