@@ -128,7 +128,6 @@ document.querySelectorAll('.qa button[aria-controls]').forEach((b) => {
   gsap.registerPlugin(ScrollTrigger);
   const mm = gsap.matchMedia();
   mm.add('(prefers-reduced-motion: no-preference)', () => {
-    gsap.from('.hero__text > *', { y: 24, autoAlpha: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08 });
     const groups = ['.svc-lead > .svc', '.svc-more > li', '.how li', '.trust__in > *', '.why__text > *', '.faqrow__in > *', '.foot .container > *'];
     groups.forEach((sel) => {
       if (!document.querySelector(sel)) return;
@@ -140,4 +139,22 @@ document.querySelectorAll('.qa button[aria-controls]').forEach((b) => {
     });
     gsap.utils.toArray('.section h2, .how h2, .why h2').forEach((h) => gsap.from(h, { y: 20, autoAlpha: 0, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: h, start: 'top 90%', once: true } }));
   });
+})();
+
+// Home intro: video first, then the header draws in (logo stroke, wordmark, menu one by one, button), then the hero copy
+(() => {
+  const root = document.documentElement;
+  if (!root.classList.contains('intro')) return;
+  if (!window.gsap) { root.classList.remove('intro'); return; }
+  const q = (s) => gsap.utils.toArray(s);
+  const tl = gsap.timeline({ defaults: { ease: 'power3.out' }, onComplete: () => root.classList.remove('intro') });
+  tl.fromTo('.hero__photo', { autoAlpha: 0, scale: 1.06 }, { autoAlpha: 1, scale: 1, duration: 1.6, ease: 'power2.out', clearProps: 'transform' }, 0)
+    .fromTo('.bar', { y: -24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, clearProps: 'transform' }, 0.2)
+    .fromTo(q('.utility .container > *'), { y: -8, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.4, stagger: 0.06 }, 0.3)
+    .to(q('.bar .brand__wind'), { strokeDashoffset: 0, duration: 0.8, stagger: 0.15, ease: 'power2.inOut' }, 0.45)
+    .fromTo(q('.bar .brand__word'), { x: -10, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.5, stagger: 0.12 }, 0.9)
+    .fromTo(q('.bar .nav > a, .bar .nav > * > a, .bar .nav li > a').filter((a, i, arr) => arr.indexOf(a) === i), { y: -10, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.4, stagger: 0.08 }, 1.1)
+    .fromTo(q('.bar > .container > .btn, .menu-btn'), { scale: 0.9, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: 0.5, ease: 'back.out(1.7)', clearProps: 'transform' }, '>-0.1')
+    .fromTo(q('.hero__text > *'), { y: 24, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, stagger: 0.12 }, '>-0.2')
+    .fromTo(q('.areas li'), { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, stagger: 0.1 }, '>-0.3');
 })();

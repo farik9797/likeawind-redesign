@@ -352,3 +352,8 @@
   .btn, .svc, .nav a::after, .qa button .icon, .svc-more a, .side li a { transition: none; }
   .svc:hover { transform: none; }
 }
+
+/* Home intro: hidden only while the intro class is set by script; GSAP reveals in order */
+.brand svg { display: block; width: 226px; height: auto; max-width: 100%; }
+.intro .bar, .intro .utility .container > *, .intro .bar .brand__word, .intro .bar .nav a, .intro .bar > .container > .btn, .intro .menu-btn, .intro .hero__photo, .intro .hero__text > *, .intro .areas li { visibility: hidden; }
+.intro .bar .brand__wind { stroke-dasharray: 1; stroke-dashoffset: 1; }
