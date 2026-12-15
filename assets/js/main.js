@@ -7,8 +7,22 @@ const menuBtn = document.querySelector('.menu-btn');
 if (bar && menuBtn) {
   menuBtn.addEventListener('click', () => {
     const open = bar.classList.toggle('is-open');
+    if (open) bar.style.setProperty('--menu-top', Math.round(bar.getBoundingClientRect().bottom) + 'px');
+    document.documentElement.classList.toggle('menu-open', open);
     menuBtn.setAttribute('aria-expanded', String(open));
-    menuBtn.querySelector('.menu-btn__label').textContent = open ? 'Close' : 'Menu';
+    menuBtn.querySelector('.menu-btn__label').textContent = open ? 'Close menu' : 'Menu';
+  });
+  // a tap on any menu link closes the menu (also covers the consultation popup)
+  bar.querySelector('.nav').addEventListener('click', (e) => {
+    if (e.target.closest('a') && bar.classList.contains('is-open')) menuBtn.click();
+  });
+  // services list folds open inside the mobile menu
+  bar.querySelectorAll('.sub-toggle').forEach((t) => t.addEventListener('click', () => {
+    const open = t.parentElement.classList.toggle('is-open');
+    t.setAttribute('aria-expanded', String(open));
+  }));
+  matchMedia('(min-width: 64.0625rem)').addEventListener('change', (m) => {
+    if (m.matches && bar.classList.contains('is-open')) menuBtn.click();
   });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && bar.classList.contains('is-open')) { menuBtn.click(); menuBtn.focus(); }
