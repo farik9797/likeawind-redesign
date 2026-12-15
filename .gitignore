@@ -1,0 +1,4 @@
+.hallmark/
+build.py
+assets/icons/
+.DS_Store
