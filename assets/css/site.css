@@ -98,7 +98,7 @@
 .svc__body { display: grid; align-content: space-between; gap: var(--space-sm); padding: var(--space-md); background: var(--color-paper-2); }
 .svc__body p { font-size: var(--text-sm); color: var(--color-ink); max-width: 28ch; }
 .svc__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); font-size: var(--text-xs); }
-.svc__more { display: inline-flex; align-items: center; gap: var(--space-2xs); color: var(--color-accent-2); font-weight: 700; }
+.svc__more { display: inline-flex; align-items: center; gap: var(--space-xs); color: var(--color-accent-2); font-weight: 700; }
 .svc__more .icon { width: 14px; height: 14px; }
 .svc__price { color: var(--color-ink-2); font-weight: 700; }
 
@@ -148,7 +148,7 @@
 /* ---------- faq + consult ---------- */
 .faqrow__in { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(0, 4.6fr) minmax(0, 5fr); gap: var(--space-xl); align-items: start; }
 .faqrow__head { display: grid; gap: var(--space-sm); justify-items: start; }
-.link { display: inline-flex; align-items: center; gap: var(--space-2xs); color: var(--color-accent); font-weight: 700; text-decoration: none; }
+.link { display: inline-flex; align-items: center; gap: var(--space-xs); color: var(--color-accent); font-weight: 700; text-decoration: none; }
 .link:hover { text-decoration: underline; }
 .qa { display: grid; gap: var(--space-sm); }
 .qa__item { border-radius: var(--radius-card); background: var(--color-paper-2); }
@@ -390,3 +390,8 @@
 /* Logos are inline vectors set in the site face, so they stay sharp at any zoom */
 .brand svg { display: block; width: 226px; height: auto; max-width: 100%; text-rendering: geometricPrecision; shape-rendering: geometricPrecision; }
 .brand__word { font-family: var(--font-body); }
+
+/* Arrows keep their distance from the label and nudge right on hover */
+.svc__more .icon, .link .icon, .btn .icon { transition: transform var(--dur-short) var(--ease-out); }
+.svc:hover .svc__more .icon, .link:hover .icon, .btn:hover .icon:last-child { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) { .svc__more .icon, .link .icon, .btn .icon { transition: none; } }
