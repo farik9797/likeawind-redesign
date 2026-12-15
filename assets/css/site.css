@@ -7,7 +7,9 @@
 /* ---------- chrome ---------- */
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-navy); color: var(--color-on-navy); }
 .skip:focus-visible { top: var(--space-md); }
-.icon { width: 1.15em; height: 1.15em; flex: none; stroke-width: 1.9; }
+.icon { width: 1.1em; height: 1.1em; flex: none; }
+.btn .icon, .link .icon, .svc__more .icon { width: 0.95em; height: 0.95em; }
+.chev, .qa button .icon, .nav .dd { width: 0.8em !important; height: 0.8em !important; }
 
 .utility { background: var(--color-navy); color: var(--color-on-navy); font-size: var(--text-sm); }
 .utility .container { display: flex; align-items: center; gap: var(--space-xl); min-height: 40px; }
@@ -152,7 +154,7 @@
 .js .qa__panel.is-open { display: block; }
 
 .consult { position: relative; isolation: isolate; display: grid; gap: var(--space-xs); padding: var(--space-lg); border-radius: var(--radius-card); background: var(--color-navy); color: var(--color-on-navy); overflow: hidden; }
-.consult::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("../img/george-640.webp") right center / cover no-repeat; opacity: 0.6; }
+.consult::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("../img/c-foot-640.webp") right center / cover no-repeat; opacity: 0.6; }
 .consult::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--color-navy) 35%, color-mix(in oklab, var(--color-navy) 30%, transparent)); }
 .consult h2 { font-size: var(--text-xl); font-weight: 800; color: var(--color-on-navy); }
 .consult > p { font-size: var(--text-sm); color: var(--color-on-navy); max-width: 30ch; }
