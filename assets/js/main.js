@@ -73,6 +73,7 @@ document.querySelectorAll('.qa button[aria-controls]').forEach((b) => {
     const open = b.getAttribute('aria-expanded') !== 'true';
     b.setAttribute('aria-expanded', String(open));
     panel.classList.toggle('is-open', open);
+    if (window.ScrollTrigger) setTimeout(() => ScrollTrigger.refresh(), 350);
   });
 });
 
