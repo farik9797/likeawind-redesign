@@ -771,3 +771,6 @@
 /* home trust: supplied photo in the slot reserved for a team photo */
 .trust__photo--img { border: 0; overflow: hidden; display: block; }
 .trust__photo--img img { width: 100%; height: 100%; object-fit: cover; }
+
+/* car rentals: keep the keys and map in the wide crop */
+.svc-img img[src*="c-map-"] { object-position: 50% 72%; }
